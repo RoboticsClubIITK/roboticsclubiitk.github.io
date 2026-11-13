@@ -49,16 +49,48 @@ const subsystems = [
     },
 ];
 
-const teamData = [
-    { name: "Chinar Mhatre", role: "Team Head", department: "Management", email: "chinarrm23@iitk.ac.in", image: "/IRC_Team/Chinar.jpg" },
-    { name: "Vishnu Sarathy", role: "Electronics", email: "vishnusb24@iitk.ac.in", image: "/IRC_Team/Vishnu Sarathy.jpg" },
-    { name: "Rudraksh", role: "Software", email: "rudrakshk24@iitk.ac.in", image: "/IRC_Team/Rudraksh.jpeg" },
-    { name: "Anurag Patil", role: "Mechanical", email: "anuragp24@iitk.ac.in", image: "/IRC_Team/Anurag Patil.jpeg" },
-    { name: "Harsh Chandwani", role: "Electronics", email: "charsh24@iitk.ac.in", image: "/IRC_Team/Harsh Chandwani.jpeg" },
-    { name: "Arnav Gupta", role: "Mechanical", email: "arnavu24@iitk.ac.in", image: "/IRC_Team/Arnav Gupta.jpeg" },
-    { name: "Sushil Krishna K", role: "Software", email: "sushilk24@iitk.ac.in", image: "/IRC_Team/Sushil Krishna K.jpg" },
-    { name: "Manant Singhal", role: "Mechanical", email: "msinghal24@iitk.ac.in", image: "/IRC_Team/Manant Singhal.jpg" },
-    { name: "Naivedya Jain", role: "Mechanical", email: "naivedyaj24@iitk.ac.in", image: "/IRC_Team/Naivedya Jain.jpg" },
+type Person = { name: string; role?: string; image?: string };
+
+const teamCaptain: Person[] = [
+    { name: "Prateek", role: "Team Captain" },
+];
+
+const subCaptains: Person[] = [
+    { name: "Jayant", role: "Software", image: "/IRC_Team/Jayant.jpg" },
+    { name: "Arjun Kori", role: "Chasis and Assembly", image: "/IRC_Team/Arjun Kori.jpg" },
+    { name: "Sarwesh", role: "Electronics", image: "/IRC_Team/Sarwesh.jpg" },
+    { name: "Konark", role: "Arm and Gripper" },
+    { name: "Tanmay", role: "AbEx" },
+];
+
+const teamMembers: Person[] = [
+    { name: "Aryan" },
+    { name: "Utkarsh" },
+    { name: "Yashwant", image: "/IRC_Team/Yashwant.jpg" },
+    { name: "Ayush Tiwari", image: "/IRC_Team/Ayush Tiwari.jpg" },
+    { name: "Saanvi", image: "/IRC_Team/Saanvi.jpg" },
+    { name: "Priyanka", image: "/IRC_Team/Priyanka.jpg" },
+    { name: "Niharika", image: "/IRC_Team/Niharika.jpg" },
+    { name: "Atharv" },
+    { name: "Nishant" },
+    { name: "Puspa", image: "/IRC_Team/Puspa.jpg" },
+    { name: "Manish" },
+    { name: "Durgesh", image: "/IRC_Team/Durgesh.jpg" },
+    { name: "Om", image: "/IRC_Team/Om.jpg" },
+    { name: "Harsh Kotari", image: "/IRC_Team/Harsh Kotari.jpg" },
+];
+
+const managementLeads: Person[] = [
+    { name: "Anurag", image: "/IRC_Team/Anurag Patil.jpeg" },
+    { name: "Rudraksh", image: "/IRC_Team/Rudraksh.jpeg" },
+    { name: "Harsh", image: "/IRC_Team/Harsh Chandwani.jpeg" },
+    { name: "Vishnu", image: "/IRC_Team/Vishnu Sarathy.jpg" },
+];
+
+// Drop the logo files into /public/sponsors/ with these names
+const supporters: { name: string; logo?: string }[] = [
+    { name: "Science and Technology Council IITK", logo: "/sponsors/snt-iitk.png" },
+    { name: "Dwart Industries", logo: "/sponsors/dwart-industries.png" },
 ];
 
 export default function IRC2027Page() {
@@ -241,64 +273,85 @@ export default function IRC2027Page() {
                 </section>
 
                 {/* 4. TEAM DIRECTORY */}
-                <section id="personnel" className="mb-16">
-                    <div className="mb-12">
-                        <span className={`font-bold tracking-widest uppercase text-sm mb-3 block ${isDarkMode ? "text-indigo-400" : "text-indigo-600"}`}>Personnel Directory</span>
-                        <h2 className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>Senior Team Members</h2>
-                    </div>
+                {[
+                    { title: "Team Captain", people: teamCaptain, featured: true },
+                    { title: "Sub Captains", people: subCaptains },
+                    { title: "Team Members", people: teamMembers },
+                    { title: "Management Leads", people: managementLeads },
+                ].map((group, gi) => (
+                    <section key={group.title} id={gi === 0 ? "personnel" : undefined} className="mb-16">
+                        <div className="mb-12">
+                            <span className={`font-bold tracking-widest uppercase text-sm mb-3 block ${isDarkMode ? "text-indigo-400" : "text-indigo-600"}`}>{gi === 0 ? "Personnel Directory" : "IRC 2027"}</span>
+                            <h2 className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>{group.title}</h2>
+                        </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                        {teamData.map((member, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: (i % 4) * 0.1 }}
-                                className={`flex flex-col border rounded-3xl transition-all duration-300 p-4 md:p-6 group shadow-md ${
-                                    isDarkMode 
-                                        ? `border-slate-800 bg-slate-900/30 hover:bg-slate-900/60 hover:border-slate-700 shadow-lg ${i === 0 ? "border-indigo-900/50 bg-indigo-950/10 hover:border-indigo-700/50" : ""}` 
-                                        : `border-slate-200 bg-white hover:bg-slate-100 hover:border-slate-300 ${i === 0 ? "border-indigo-200 bg-indigo-50/30 hover:border-indigo-300" : ""}`
-                                } ${i === 0 ? "sm:col-span-2 lg:col-span-3 xl:col-span-4" : ""}`}
-                            >
-                                <div className={`flex items-center gap-6 ${i === 0 ? "flex-col sm:flex-row" : "flex-col text-center"}`}>
+                        <div className={group.featured ? "grid grid-cols-1 gap-6" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"}>
+                            {group.people.map((person, i) => {
+                                const big = !!group.featured;
+                                return (
+                                    <motion.div
+                                        key={person.name}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: (i % 4) * 0.1 }}
+                                        className={`flex flex-col border rounded-3xl transition-all duration-300 p-4 md:p-6 group shadow-md ${
+                                            isDarkMode
+                                                ? `border-slate-800 bg-slate-900/30 hover:bg-slate-900/60 hover:border-slate-700 shadow-lg ${big ? "border-indigo-900/50 bg-indigo-950/10 hover:border-indigo-700/50" : ""}`
+                                                : `border-slate-200 bg-white hover:bg-slate-100 hover:border-slate-300 ${big ? "border-indigo-200 bg-indigo-50/30 hover:border-indigo-300" : ""}`
+                                        }`}
+                                    >
+                                        <div className={`flex items-center gap-6 ${big ? "flex-col sm:flex-row" : "flex-col text-center"}`}>
+                                            <div className={`border rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-inner ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-slate-50 border-slate-200"} ${big ? "h-32 w-32 md:h-40 md:w-40" : "h-24 w-24"}`}>
+                                                {person.image ? (
+                                                    <Image src={person.image} alt={person.name} fill className="object-cover" />
+                                                ) : (
+                                                    <Cpu className={`transition-colors ${isDarkMode ? "text-slate-500 group-hover:text-indigo-400" : "text-slate-400 group-hover:text-indigo-600"} ${big ? "h-12 w-12" : "h-10 w-10"}`} />
+                                                )}
+                                            </div>
 
-                                    {/* Rounded Photo / Placeholder */}
-                                    <div className={`border rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-inner ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-slate-50 border-slate-200"} ${i === 0 ? "h-32 w-32 md:h-40 md:w-40" : "h-24 w-24"}`}>
-                                        {"image" in member && member.image ? (
-                                            <Image src={member.image} alt={member.name} fill className="object-cover" />
-                                        ) : (
-                                            <Cpu className={`transition-colors ${isDarkMode ? "text-slate-500 group-hover:text-indigo-400" : "text-slate-400 group-hover:text-indigo-600"} ${i === 0 ? "h-12 w-12" : "h-10 w-10"}`} />
-                                        )}
-                                    </div>
-
-                                    {/* Personnel Info */}
-                                    <div className={`flex flex-col flex-1 w-full ${i === 0 ? "items-start text-left" : "items-center"}`}>
-                                        <h3 className={`font-bold transition-colors mb-2 ${isDarkMode ? "text-slate-100 group-hover:text-white" : "text-slate-800 group-hover:text-slate-900"} ${i === 0 ? "text-2xl md:text-3xl" : "text-xl"}`}>
-                                            {member.name}
-                                        </h3>
-
-                                        <span className={`inline-block font-semibold uppercase tracking-wider rounded-full mb-4 ${
-                                            i === 0 
-                                                ? isDarkMode ? "text-indigo-300 text-sm bg-indigo-900/30 px-4 py-1.5 border border-indigo-800/50" : "text-indigo-600 text-sm bg-indigo-100 px-4 py-1.5 border border-indigo-200"
-                                                : isDarkMode ? "text-slate-400 text-xs" : "text-slate-500 text-xs"
-                                        }`}>
-                                            {member.role}
-                                        </span>
-
-                                        <div className={`text-sm text-slate-500 flex gap-4 ${i !== 0 && `justify-center w-full border-t pt-4 ${isDarkMode ? "border-slate-800" : "border-slate-200"}`}`}>
-                                            {"department" in member && member.department && (
-                                                <>
-                                                    <span className="font-medium">{member.department}</span>
-                                                    <span className="hidden sm:inline">&bull;</span>
-                                                </>
-                                            )}
-                                            <span className="truncate max-w-[150px]">{member.email}</span>
+                                            <div className={`flex flex-col flex-1 w-full ${big ? "items-start text-left" : "items-center"}`}>
+                                                <h3 className={`font-bold transition-colors ${person.role ? "mb-2" : ""} ${isDarkMode ? "text-slate-100 group-hover:text-white" : "text-slate-800 group-hover:text-slate-900"} ${big ? "text-2xl md:text-3xl" : "text-xl"}`}>
+                                                    {person.name}
+                                                </h3>
+                                                {person.role && (
+                                                    <span className={`inline-block font-semibold uppercase tracking-wider rounded-full ${
+                                                        big
+                                                            ? isDarkMode ? "text-indigo-300 text-sm bg-indigo-900/30 px-4 py-1.5 border border-indigo-800/50" : "text-indigo-600 text-sm bg-indigo-100 px-4 py-1.5 border border-indigo-200"
+                                                            : isDarkMode ? "text-slate-400 text-xs" : "text-slate-500 text-xs"
+                                                    }`}>
+                                                        {person.role}
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
+                    </section>
+                ))}
 
-                                </div>
-                            </motion.div>
+                {/* 5. SUPPORTED BY */}
+                <section id="supported-by" className="mb-16">
+                    <div className="mb-12">
+                        <span className={`font-bold tracking-widest uppercase text-sm mb-3 block ${isDarkMode ? "text-indigo-400" : "text-indigo-600"}`}>Our Partners</span>
+                        <h2 className={`text-3xl md:text-4xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>Supported By</h2>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {supporters.map((sp) => (
+                            <div
+                                key={sp.name}
+                                className={`flex flex-col items-center justify-center gap-4 border rounded-3xl p-8 text-center ${isDarkMode ? "border-slate-800 bg-slate-900/30" : "border-slate-200 bg-white"}`}
+                            >
+                                {sp.logo && (
+                                    <div className="bg-white rounded-2xl p-4">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={sp.logo} alt={`${sp.name} logo`} className="h-24 w-auto max-w-full object-contain" />
+                                    </div>
+                                )}
+                                <span className={`font-semibold ${isDarkMode ? "text-slate-200" : "text-slate-800"}`}>{sp.name}</span>
+                            </div>
                         ))}
                     </div>
                 </section>
