@@ -175,6 +175,7 @@ const supporters = [
   { name: "Science and Technology Council IITK", logo: "/sponsors/snt-iitk.png" },
   { name: "Dwart Industries", logo: "/sponsors/dwart-industries.png" },
   { name: "SST Lasertek", logo: "/sponsors/sst-lasertek.jpg" },
+  { name: "Bearing House", logo: "/sponsors/bearing-house.jpg" },
 ];
 
 /* ------------------------------------------------------------------ */
