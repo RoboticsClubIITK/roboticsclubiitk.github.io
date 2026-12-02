@@ -12,7 +12,7 @@ export const competitions: Competition[] = [
         title: "International Rover Challenge",
         description: "An engineering design challenge to build a next-generation Mars rover. We push the boundaries of robotics in rough terrains.",
         status: "International",
-        link: "/irc",
+        link: "/irc-2027",
     },
     {
         id: "wrc",
