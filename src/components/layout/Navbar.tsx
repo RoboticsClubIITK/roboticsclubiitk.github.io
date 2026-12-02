@@ -19,7 +19,7 @@ const navItems = [
     { name: "Resources", href: "/resources" },
     { name: "Alumni", href: "/alumni" },
     { name: "Blogs", href: "/blogs" },
-    { name: "IRC 2027", href: "/irc" },
+    { name: "IRC 2027", href: "/irc-2027" },
     { name: "Outreach Activities", href: "/outreach-activities" },
 ];
 
