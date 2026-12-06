@@ -153,7 +153,10 @@ export default function IRC2027Page() {
   const openSys = openIdx === null ? null : missions[openIdx];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-300">
+    <div
+      className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-300"
+      style={{ fontFamily: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' }}
+    >
       <main className="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
         {/* HERO */}
         <section className="mb-16 grid items-center gap-12 lg:grid-cols-2">
@@ -265,7 +268,7 @@ export default function IRC2027Page() {
         </section>
 
         {/* PARTNERS */}
-        <section>
+        <section className="mb-16">
           <SectionHeader title="Partners" />
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map((p) => (
