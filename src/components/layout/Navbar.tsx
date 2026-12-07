@@ -19,7 +19,7 @@ const navItems = [
     { name: "Resources", href: "/resources" },
     { name: "Alumni", href: "/alumni" },
     { name: "Blogs", href: "/blogs" },
-    { name: "IRC 2027", href: "/irc" },
+    { name: "IRC 2027", href: "/irc-2027" },
     { name: "Outreach Activities", href: "/outreach-activities" },
 ];
 
@@ -32,14 +32,14 @@ export function Navbar() {
             <div className="w-full flex h-16 items-center justify-between px-4 md:px-6">
                 <Link className="flex items-center" href="/">
                     <Image
-                        src="/logo.png"
-                        alt="Robotics Club IITK Logo"
-                        width={220}
-                        height={55}
-                        quality={100}
-                        className="h-10 w-auto object-contain invert dark:invert-0 transition-all duration-300"
-                        priority
-                    />
+    src="/navbar-logo.png"
+    alt="Robotics Club IITK Logo"
+    width={932}
+    height={184}
+    quality={100}
+    className="h-14 w-auto object-contain invert dark:invert-0 transition-all duration-300"
+    priority
+/>
                 </Link>
 
                 {/* Right Actions Block */}
